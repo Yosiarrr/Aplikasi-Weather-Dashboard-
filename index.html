@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weather Dashboard</title>
+    <meta name="theme-color" content="#2563eb">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="header">
+        <h1>Weather Dashboard</h1>
+        <div class="controls">
+          <label class="theme-toggle">
+            <input type="checkbox" id="themeToggle" />
+            <span>Dark</span>
+          </label>
+          <label class="unit-toggle">
+            <input type="checkbox" id="unitToggle" />
+            <span>°F</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="sidebar">
+          <div class="search">
+            <input id="searchInput" type="search" placeholder="Search city..." autocomplete="off" />
+            <div id="suggestions" class="suggestions"></div>
+            <div class="search-actions">
+              <button id="refreshBtn">Refresh</button>
+            </div>
+          </div>
+
+          <section class="favorites">
+            <h3>Favorite Cities</h3>
+            <ul id="favoritesList" class="favorites-list"></ul>
+          </section>
+        </aside>
+
+        <section class="content">
+          <div id="loading" class="loading hidden">Loading...</div>
+
+          <section class="current-weather card">
+            <div class="cw-header">
+              <h2 id="cityName">--</h2>
+              <div id="timeStamp" class="timestamp">--</div>
+            </div>
+            <div class="cw-body">
+              <div class="cw-main">
+                <img id="weatherIcon" src="" alt="icon" />
+                <div class="temp-block">
+                  <div id="temperature" class="temperature">--</div>
+                  <div id="description" class="description">--</div>
+                </div>
+              </div>
+              <div class="cw-details">
+                <div>Humidity: <span id="humidity">--</span>%</div>
+                <div>Wind: <span id="wind">--</span> m/s</div>
+                <button id="saveFavBtn">Save to Favorites</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="forecast card">
+            <h3>5-Day Forecast</h3>
+            <div id="forecastList" class="forecast-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <small>Data from OpenWeatherMap • Updates every 5 minutes</small>
+      </footer>
+    </div>
+
+    <script src="config.example.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+  </html>

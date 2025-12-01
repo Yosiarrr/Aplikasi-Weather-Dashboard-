@@ -1,0 +1,77 @@
+
+:root{
+  --bg-1: #e6f0ff; /* light gradient start */
+  --bg-2: #f5f7ff; /* light gradient end */
+  --card:#ffffff;
+  --text:#0b2135;
+  --muted:#5b6b7a;
+  --accent-1:#2563eb; /* primary blue */
+  --accent-2:#7c3aed; /* purple */
+  --accent-3:#06b6d4; /* teal */
+  --glass: rgba(255,255,255,0.7);
+}
+
+body.dark{
+  --bg-1: #071027;
+  --bg-2: #071733;
+  --card:#071330;
+  --text:#e6f3ff;
+  --muted:#9fb2c9;
+  --accent-1:#60a5fa;
+  --accent-2:#a78bfa;
+  --accent-3:#5eead4;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,var(--bg-1),var(--bg-2));color:var(--text);-webkit-font-smoothing:antialiased}
+.app{max-width:1100px;margin:28px auto;padding:18px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.header h1{margin:0;font-weight:700;letter-spacing:-0.5px}
+.controls{display:flex;gap:12px;align-items:center}
+.controls label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.main{display:flex;gap:18px;margin-top:16px}
+.sidebar{width:300px}
+.search{background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--glass));padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(33,43,54,0.12);backdrop-filter: blur(6px)}
+.search input{width:100%;padding:10px;border:1px solid rgba(10,20,40,0.06);border-radius:10px;font-size:14px}
+.suggestions{position:relative;margin-top:8px}
+.suggestions .item{background:transparent;padding:10px;border-radius:8px;cursor:pointer;color:var(--text)}
+.suggestions .item:hover{background:linear-gradient(90deg, rgba(37,99,235,0.08), rgba(124,58,237,0.06));}
+.search-actions{margin-top:10px;display:flex;justify-content:flex-end}
+.favorites{margin-top:14px;background:linear-gradient(180deg,var(--glass),transparent);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,35,0.06)}
+.favorites h3{margin:0 0 8px 0}
+.favorites-list{list-style:none;margin:0;padding:0}
+.favorites-list li{padding:8px 6px;display:flex;justify-content:space-between;align-items:center;border-radius:8px}
+.favorites-list li:hover{background:rgba(0,0,0,0.03)}
+.content{flex:1}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.85), var(--glass));padding:16px;border-radius:14px;margin-bottom:14px;box-shadow:0 8px 28px rgba(20,30,60,0.08)}
+.current-weather .cw-header{display:flex;justify-content:space-between;align-items:center}
+.cw-header small{color:var(--muted)}
+.cw-body{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cw-main{display:flex;align-items:center;gap:14px}
+.cw-main img{width:96px;height:96px;filter:drop-shadow(0 8px 20px rgba(37,99,235,0.12));transition:transform .35s ease}
+.cw-main img:hover{transform:translateY(-6px)}
+.temperature{font-size:42px;font-weight:700}
+.description{color:var(--muted);text-transform:capitalize}
+.cw-details{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.cw-details button{margin-top:8px}
+.forecast-list{display:flex;gap:12px;flex-wrap:wrap}
+.forecast-item{flex:1 0 130px;background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));padding:12px;border-radius:10px;text-align:center;transition:transform .2s ease, box-shadow .2s ease}
+.forecast-item:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(12,18,40,0.08)}
+.forecast-item img{width:56px;height:56px}
+.f-day{font-weight:600;margin-bottom:6px}
+.f-desc{color:var(--muted);font-size:13px;height:32px}
+.f-temp{margin-top:6px;font-weight:600}
+
+.loading{position:fixed;left:50%;transform:translateX(-50%);top:28px;padding:8px 14px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;border-radius:999px;box-shadow:0 8px 30px rgba(37,99,235,0.18);font-weight:600}
+.hidden{display:none}
+button{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+button.secondary{background:linear-gradient(90deg,#ef4444,#f97316)}
+
+/* responsive */
+@media (max-width:900px){
+  .main{flex-direction:column}
+  .sidebar{width:100%}
+  .cw-body{flex-direction:column;align-items:flex-start}
+}
+
